@@ -1,0 +1,59 @@
+Step 1: Connect to RDS using MySQL Workbench
+
+Open MySQL Workbench.
+
+Click + beside MySQL Connections.
+
+Enter connection details:
+
+Connection Name: RDS-MySQL
+
+Hostname: RDS Endpoint (from AWS console)
+
+Port: 3306
+
+Username: master username
+
+Click Test Connection → Enter password → OK.
+
+In admin login Create a schema with name "Skill10"
+create a table "users" and make entries to the table
+
+USE Skill10;
+CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(50));
+INSERT INTO users (id, name) VALUES (1, 'Ravi');
+INSERT INTO users (id, name) VALUES (2, 'Teja');
+INSERT INTO users (id, name) VALUES (3, 'KLU');
+
+
+Step 2: Create a Read-Only User
+
+CREATE USER 'new_ravi'@'%' IDENTIFIED BY 'Raviread10';
+
+Step 3: Grant Read-Only Permissions
+
+GRANT SELECT ON Skill10.* TO 'new_ravi'@'%';
+FLUSH PRIVILEGES;
+
+Explanation:
+
+SELECT → Allows viewing data only
+
+User cannot INSERT, UPDATE, DELETE
+
+Step 4: Login with the Read-Only User
+
+Create a new connection in MySQL Workbench.
+
+Use:
+
+Username: new_ravi
+
+Password: Raviread10
+
+Hostname: RDS endpoint
+
+Connect to the database.
+
+
+
